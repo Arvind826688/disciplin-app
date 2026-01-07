@@ -60,3 +60,13 @@ npm-debug.log*
 
 # Verification output
 scripts/*.log
+
+.vs/
+
+*.user
+
+Thumbs.db
+
+__pycache__/
+
+*.pyc
