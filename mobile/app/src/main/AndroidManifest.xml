@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Timer Service Permissions -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- App Blocking Permissions -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+
+    <application android:name=".DisciplineApp" android:allowBackup="true" android:icon="@drawable/ic_logo" android:label="@string/app_name" android:supportsRtl="true" android:theme="@style/Theme.Discipline.Splash" tools:targetApi="34">
+
+        <!-- Main Activity with Splash Theme -->
+        <activity android:name=".MainActivity" android:exported="true" android:theme="@style/Theme.Discipline.Splash" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Timer Foreground Service -->
+        <service android:name=".service.TimerService" android:enabled="true" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Focus timer requires persistent notification" />
+        </service>
+
+        <!-- Distraction Blocker Accessibility Service -->
+        <service android:name=".service.DistractionBlockerService" android:enabled="true" android:exported="false" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- Boot Receiver for restoring timer state -->
+        <receiver android:name=".receiver.BootReceiver" android:enabled="true" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Blocked App Receiver -->
+        <receiver android:name=".receiver.BlockedAppReceiver" android:enabled="true" android:exported="false">
+            <intent-filter>
+                <action android:name="com.disciplin.app.ACTION_APP_BLOCKED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

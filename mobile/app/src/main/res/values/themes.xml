@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash Screen Theme (Light) -->
+    <style name="Theme.Discipline.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_logo</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/splash_icon_background</item>
+        <item name="postSplashScreenTheme">@style/Theme.Discipline</item>
+    </style>
+
+    <!-- Main App Theme -->
+    <style name="Theme.Discipline" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Colors -->
+    <color name="splash_background">#F5F5F7</color>
+    <color name="splash_icon_background">#6200EE</color>
+    <color name="primary">#6200EE</color>
+    <color name="primary_variant">#3700B3</color>
+</resources>

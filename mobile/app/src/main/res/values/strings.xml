@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Discipline</string>
+    <string name="accessibility_service_description">Discipline uses accessibility to detect and block distracting apps during focus sessions. This helps you stay focused by preventing access to social media, shorts, and other time-wasting content. Your data stays on your device and is never shared.</string>
+    <string name="notification_channel_timer">Focus Timer</string>
+    <string name="notification_channel_alerts">Session Alerts</string>
+</resources>
