@@ -74,7 +74,7 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.8.1")
 
     // Splash Screen
-    implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("androidx.core:core-splashscreen:1.2.0")
 
     // Navigation
     implementation("androidx.navigation:navigation-compose:2.7.5")
